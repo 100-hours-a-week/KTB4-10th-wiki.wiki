@@ -35,7 +35,6 @@
 
 | 이름 | 역할 | 주요 업무 |
 |------------------|------|------------|
-| 이름 (예: void.yeon) | 백엔드 | - |
 | sian.yang | AI | - |
 | orbit.kim | AI | - |
 | justin.kim | 풀스택 | - |
@@ -51,7 +50,7 @@
 |------|------|
 | Frontend | Ex) React, TypeScript |
 | Backend | Ex) Spring Boot |
-| DevOps | Ex) GitHub Actions, Docker, Nginx, AWS |
+| DevOps | Ex) GitHub Actions, Docker, Nginx, AWS, Kubernetes |
 
 <br>
 
@@ -59,7 +58,7 @@
 
 | 기간 | 주요 작업 |
 |------|-----------|
-| MM/DD ~ MM/DD | 기획 |
+| 08/24 ~ 08/28 | 기획 |
 | MM/DD ~ MM/DD | 디자인 |
 | MM/DD ~ MM/DD | 개발 |
 | MM/DD ~ MM/DD | 테스팅 및 배포 |
