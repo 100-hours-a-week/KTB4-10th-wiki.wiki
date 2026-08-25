@@ -19,7 +19,7 @@ K-culture in one
 <br>
 
 ## 프로젝트 소개
-- **이름**: Kall-in-one
+- **이름**: Kul-in-one
 - **목표**: 국내외 여행객을 위한 국내 여행 추천 서비스
 
 
