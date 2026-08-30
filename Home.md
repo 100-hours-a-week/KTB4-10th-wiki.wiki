@@ -73,7 +73,7 @@ K-culture in one
 <br>
 
 ## API 명세서
-- [Google Sheet](#)
+- [Google Sheet](https://docs.google.com/spreadsheets/d/1RY_1fxOxc213bXCXtlB19B6LvXJ5TRT5tZsP0w6KU3Y/edit?usp=sharing)
 
 <br>
 
