@@ -85,5 +85,3 @@ K-culture in one
 ## 하위 위키 보기
 - [Frontend Wiki 바로가기](https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/Frontend-Wiki)
 - [Backend Wiki 바로가기](https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/Backend-Wiki)
-- [AI Wiki 바로가기](https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/AI-Wiki)
-- [Cloud Wiki 바로가기](https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/Cloud-Wiki)
