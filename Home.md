@@ -1,5 +1,5 @@
-# Kul-in-one
-K-culture in one
+# KGB
+Korean-culture Guide Book
 
 ### 프로젝트 기간: 2026.08.24 ~ 2026.11.16 <br>
 ### [서비스 바로가기](your-link)
