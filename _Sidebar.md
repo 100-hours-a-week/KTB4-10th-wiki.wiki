@@ -4,7 +4,7 @@
 - [[프론트엔드 위키|Frontend-Wiki]]
 - [[백엔드 위키|Backend-Wiki]]
 - [[클라우드 위키|Cloud-Wiki]]
-- [[AI 위키|AI-Wiki]]
+- [[AI 위키|https://github.com/100-hours-a-week/KTB4-10th-AI/wiki]]
 
 <details>
 <summary>애자일</summary>
