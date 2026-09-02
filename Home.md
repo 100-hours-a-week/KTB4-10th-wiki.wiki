@@ -85,5 +85,5 @@ Korean-culture Guide Book
 ## 하위 위키 보기
 - [Frontend Wiki 바로가기](https://github.com/100-hours-a-week/KTB4-10th-FE/wiki)
 - [Backend Wiki 바로가기](https://github.com/100-hours-a-week/KTB4-10th-BE/wiki)
-- [AI Wiki 바로가기](https://github.com/100-hours-a-week/KTB4-10th-AI/wiki)
 - [Cloud Wiki 바로가기](https://github.com/100-hours-a-week/KTB4-10th-Cloud/wiki)
+- [AI Wiki 바로가기](https://github.com/100-hours-a-week/KTB4-10th-AI/wiki/AI-Wiki-Home)
