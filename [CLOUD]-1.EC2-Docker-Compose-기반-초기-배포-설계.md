@@ -564,7 +564,7 @@ Backend Container → DB Container
 <p>Backend 새 버전을 배포할 때는 Backend Container만 교체하고 DB Container는 유지한다.</p>
 <p>다만 DB Container가 업데이트되거나 재생성될 수 있으므로 DB 데이터는 Container 내부에만 저장하지 않고 Volume으로 분리한다. -&gt; 컨테이너 생명주기와 분리</p>
 <p>AI EC2 또한 동일하다.</p>
-<h4>Compose 예시</h4>
+Compose 예시
 <pre><code>// 백엔드 EC2
 
 services:
