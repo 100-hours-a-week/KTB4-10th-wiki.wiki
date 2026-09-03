@@ -452,15 +452,7 @@ Default * | S3
 <li>현재 서비스 도메인은 보유하고 있지 않으며 <strong>가비아에서 도메인을 구매</strong>할 예정</li>
 <li>사용자와 CloudFront 사이의 통신은 HTTP가 아니라 <strong>HTTPS로 제공</strong></li>
 </ul>
-<pre><code>가비아
-  │
-  │ Domain / DNS
-  ▼
-CloudFront
-  │
-  ├─ S3
-  └─ Backend
-</code></pre>
+
 <p>CloudFront에서 HTTPS를 제공 위한 TLS 인증서는 AWS Certificate Manager(ACM)를 이용</p>
 <pre><code>도메인 구매
     ↓
@@ -544,26 +536,15 @@ AI EC2
 <pre><code>Backend EC2
 ├─ Backend Container
 └─ DB Container
-
-AI EC2
-├─ AI API Container
-└─ ChromaDB Container
 </code></pre>
 <h4>6.5.2 Backend EC2 구성</h4>
-<pre><code>Backend Container
-      │
-      │ Docker 내부 Network
-      ▼
-DB Container
+<pre><code>Backend Container -(Docker 내부 Network)-> DB Container
 </code></pre>
 <p>DB Port는 Host에 publish하지 않고 Docker 내부 Network에서만 Backend가 접근하도록 구성</p>
 <p>따라서 외부 인터넷에서는 DB Port로 직접 접근할 수 없음</p>
-<pre><code>외부 ─X→ DB
-Backend Container → DB Container
-</code></pre>
 <p>Backend 새 버전을 배포할 때는 Backend Container만 교체하고 DB Container는 유지</p>
 <p>다만 DB Container가 업데이트되거나 재생성될 수 있으므로 DB 데이터는 Container 내부에만 저장하지 않고 Volume으로 분리 -&gt; 컨테이너 생명주기와 분리</p>
-<p>AI EC2 또한 동일</p>
+
 Compose 예시
 <pre><code>// 백엔드 EC2
 
