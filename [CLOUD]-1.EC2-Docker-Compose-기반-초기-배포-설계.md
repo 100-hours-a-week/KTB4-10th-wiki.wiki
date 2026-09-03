@@ -476,8 +476,8 @@ CloudFront 연결
 <ul>
 <li>사용자가 직접 연결하는 HTTPS endpoint가 CloudFront이므로 도메인 인증서는 CloudFront에 연결
 <ul>
-<li>Backend와 AI EC2에 도메인 인증서를 각각 발급하는 구조는 사용하지 않는다.</li>
-<li>CloudFront → Backend Origin 구간의 HTTP/HTTPS 여부는 별도로 확정한다.</li>
+<li>Backend와 AI EC2에 도메인 인증서를 각각 발급하는 구조는 사용하지 않음</li>
+<li>CloudFront → Backend Origin 구간의 HTTP/HTTPS 여부는 별도로 확정</li>
 </ul>
 </li>
 </ul>
@@ -524,20 +524,20 @@ AI EC2
 | SSH | `22/tcp`를 `0.0.0.0/0`에 공개하지 않고 개발자 또는 운영자의 공인 IP만 허용 |
 | 응답 트래픽 | AWS Security Group은 상태 저장 방식이므로 허용된 요청에 대한 응답 규칙은 별도로 설정하지 않음 |
 
-> CloudFront 요청은 AWS 관리형 Prefix List인 `com.amazonaws.global.cloudfront.origin-facing`을 이용하여 제한한다.
+> CloudFront 요청은 AWS 관리형 Prefix List인 `com.amazonaws.global.cloudfront.origin-facing`을 이용하여 제한
 
 <h3>6.5. Docker Compose 사용</h3>
 <h4>6.5.1 현재 상황</h4>
 
 <ul>
 <li>V1의 목표: 빠른 배포와 초기 인프라 비용 최소화</li>
-<li>Backend와 DB, AI API와 ChromaDB를 각각 하나의 EC2에서 함께 운영하여 EC2 수를 최소화한다.
+<li>Backend와 DB, AI API와 ChromaDB를 각각 하나의 EC2에서 함께 운영하여 EC2 수를 최소화
 <ul>
-<li>DB를 내부 네트워크로만 접근하게 하여 외부에 공개하지 않는다</li>
+<li>DB를 내부 네트워크로만 접근하게 하여 외부에 비공개</li>
 </ul>
 </li>
-<li>하나의 EC2에서 여러 프로세스를 직접 실행하면 실행환경과 배포 단위를 관리하기 불편하므로 Container로 분리한다.</li>
-<li>여러 Container의 실행 설정을 하나의 구성으로 관리하기 위해 Docker Compose를 사용한다.<br>
+<li>하나의 EC2에서 여러 프로세스를 직접 실행하면 실행환경과 배포 단위를 관리하기 불편하므로 Container로 분리</li>
+<li>여러 Container의 실행 설정을 하나의 구성으로 관리하기 위해 Docker Compose를 사용<br>
 
 </ul>
 <p><strong>컨테이너 구성</strong></p>
@@ -556,14 +556,14 @@ AI EC2
       ▼
 DB Container
 </code></pre>
-<p>DB Port는 Host에 publish하지 않고 Docker 내부 Network에서만 Backend가 접근하도록 구성한다.</p>
-<p>따라서 외부 인터넷에서는 DB Port로 직접 접근할 수 없다.</p>
+<p>DB Port는 Host에 publish하지 않고 Docker 내부 Network에서만 Backend가 접근하도록 구성</p>
+<p>따라서 외부 인터넷에서는 DB Port로 직접 접근할 수 없음</p>
 <pre><code>외부 ─X→ DB
 Backend Container → DB Container
 </code></pre>
-<p>Backend 새 버전을 배포할 때는 Backend Container만 교체하고 DB Container는 유지한다.</p>
-<p>다만 DB Container가 업데이트되거나 재생성될 수 있으므로 DB 데이터는 Container 내부에만 저장하지 않고 Volume으로 분리한다. -&gt; 컨테이너 생명주기와 분리</p>
-<p>AI EC2 또한 동일하다.</p>
+<p>Backend 새 버전을 배포할 때는 Backend Container만 교체하고 DB Container는 유지</p>
+<p>다만 DB Container가 업데이트되거나 재생성될 수 있으므로 DB 데이터는 Container 내부에만 저장하지 않고 Volume으로 분리 -&gt; 컨테이너 생명주기와 분리</p>
+<p>AI EC2 또한 동일</p>
 Compose 예시
 <pre><code>// 백엔드 EC2
 
@@ -585,14 +585,14 @@ volumes:
   db-data:
 </code></pre>
 <h4>6.5.3 Docker Container를 사용하는 이유</h4>
-<p>V1에서는 비용과 구성 복잡도를 줄이기 위해 하나의 EC2에서 여러 애플리케이션을 함께 실행한다.</p>
+<p>V1에서는 비용과 구성 복잡도를 줄이기 위해 하나의 EC2에서 여러 애플리케이션을 함께 실행</p>
 
-<p>Docker Container는 Host EC2의 Kernel을 공유하므로 각각 별도의 Guest OS를 실행하는 VM보다 상대적으로 가볍게 여러 실행환경을 구성할 수 있다.</p>
-<p>또한 Linux의 <strong>Namespace</strong>를 통해 프로세스, 네트워크 등의 실행환경을 격리할 수 있다. 이를 이용해 DB와 ChromaDB는 Host에 Port를 공개하지 않고 Docker 내부 Network에서 필요한 Container끼리만 통신하도록 구성한다.</p>
+<p>Docker Container는 Host EC2의 Kernel을 공유하므로 각각 별도의 Guest OS를 실행하는 VM보다 상대적으로 가볍게 여러 실행환경을 구성 가능</p>
+<p>또한 Linux의 <strong>Namespace</strong>를 통해 프로세스, 네트워크 등의 실행환경을 격리가능. 이를 이용해 DB와 ChromaDB는 Host에 Port를 공개하지 않고 Docker 내부 Network에서 필요한 Container끼리만 통신하도록 구성</p>
 <h4>6.5.4 결론</h4>
-<p>EC2를 서비스마다 추가하면 비용이 증가하므로 V1에서는 하나의 EC2에 여러 프로세스를 배치한다. 이때 각 애플리케이션의 실행환경을 분리하기 위해 Container를 사용한다.</p>
-<p>한 EC2에 Backend+DB, 다른 EC2에 AI API+DB처럼 여러 Container를 함께 실행하므로 Port, Volume, 실행 관계 등을 하나의 설정으로 관리하기 위해 Compose를 사용한다.</p>
-<p>DB는 Backend만 사용하므로 외부에서 접근할 이유가 없다. 따라서 Host Port를 publish하지 않고 Docker 내부에서만 통신한다.</p>
-<p>DB Container가 재생성되어도 데이터가 함께 삭제되지 않도록 Docker Volume을 사용해 Container와 데이터의 생명주기를 분리한다.</p>
+<p>EC2를 서비스마다 추가하면 비용이 증가하므로 V1에서는 하나의 EC2에 여러 프로세스를 배치. 이때 각 애플리케이션의 실행환경을 분리하기 위해 Container를 사용</p>
+<p>한 EC2에 Backend+DB, 다른 EC2에 AI API+DB처럼 여러 Container를 함께 실행하므로 Port, Volume, 실행 관계 등을 하나의 설정으로 관리하기 위해 Compose를 사용</p>
+<p>DB는 Backend만 사용하므로 외부에서 접근할 이유가 없음 따라서 Host Port를 publish하지 않고 Docker 내부에서만 통신</p>
+<p>DB Container가 재생성되어도 데이터가 함께 삭제되지 않도록 Docker Volume을 사용해 Container와 데이터의 생명주기를 분리</p>
 <p><a href="https://docs.docker.com/compose/intro/compose-application-model/">프론트 백엔드 웹앱 연결 예시</a></p>
 <!-- notionvc: de608fc4-dc10-4c3e-bf04-d4999971f0f9 -->
