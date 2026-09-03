@@ -481,47 +481,51 @@ CloudFront 연결
 </ul>
 </li>
 </ul>
-<h4>6.4.3. 보안그룹 설정</h4>
-<h4>Backend EC2</h4>
-<pre><code>Backend Security Group
 
-22/tcp
-└─ 개발자 공인 IP만 허용
+#### 6.4.3. 보안 그룹 설정
 
-Backend API Port
-└─ CloudFront Origin 요청만 허용
-</code></pre>
-<ul>
-<li>Backend API는 임시로 Spring Boot의 일반적인 Port인 <code>8080</code>을 사용</li>
-</ul>
-<pre><code>8080
-└─ CloudFront → Backend
-</code></pre>
-<ul>
-<li>Backend API를 <code>0.0.0.0/0</code>에 공개하여 사용자가 CloudFront를 우회해 직접 접근하는 구성은 사용하지 않음</li>
-</ul>
-<h4>AI EC2</h4>
-<pre><code>AI Security Group
+### Backend EC2
 
-22/tcp
-└─ 개발자 공인 IP만 허용
+#### 인바운드 규칙
 
-8000/tcp
-└─ Backend Security Group만 허용
-</code></pre>
-<pre><code>Backend EC2
-     │
-     │ :8000 (AI API는 초기 Port로 8000을 사용)
-     ▼
-AI EC2
-</code></pre>
-<h4>SSH</h4>
-<p>V1에서는 빠른 배포와 운영 단순성을 우선하여 Session Manager 대신 SSH를 사용</p>
-<pre><code>22 → 0.0.0.0/0
-</code></pre>
-<ul>
-<li>공개하지 않고, 개발자 또는 운영자의 공인 IP에서만 접근하도록 제한</li>
-</ul>
+| 유형 | 프로토콜 | 포트 | 소스 | 설명 |
+| --- | --- | --- | --- | --- |
+| SSH | TCP | 22 | 개발자 또는 운영자의 공인 IP | 서버 관리용 SSH 접속 |
+| Custom TCP | TCP | 8080 | CloudFront Origin 요청 | Spring Boot Backend API 호출 |
+
+#### 아웃바운드 규칙
+
+| 유형 | 프로토콜 | 포트 | 대상 | 설명 |
+| --- | --- | --- | --- | --- |
+| Custom TCP | TCP | 8000 | AI Security Group | AI EC2의 API 호출 |
+| HTTPS | TCP | 443 | `0.0.0.0/0` | 패키지 설치 및 외부 HTTPS 서비스 이용 |
+
+### AI EC2
+
+#### 인바운드 규칙
+
+| 유형 | 프로토콜 | 포트 | 소스 | 설명 |
+| --- | --- | --- | --- | --- |
+| SSH | TCP | 22 | 개발자 또는 운영자의 공인 IP | 서버 관리용 SSH 접속 |
+| Custom TCP | TCP | 8000 | Backend Security Group | Backend EC2에서 들어오는 AI API 요청만 허용 |
+
+#### 아웃바운드 규칙
+
+| 유형 | 프로토콜 | 포트 | 대상 | 설명 |
+| --- | --- | --- | --- | --- |
+| HTTPS | TCP | 443 | `0.0.0.0/0` | 패키지 설치, 모델 다운로드 및 외부 API 이용 |
+
+### 접근 제한 정책
+
+| 항목 | 적용 정책 |
+| --- | --- |
+| Backend API | `8080/tcp`를 `0.0.0.0/0`에 공개하지 않고 CloudFront Origin 요청만 허용 |
+| AI API | `8000/tcp`를 외부에 공개하지 않고 Backend Security Group만 허용 |
+| SSH | `22/tcp`를 `0.0.0.0/0`에 공개하지 않고 개발자 또는 운영자의 공인 IP만 허용 |
+| 응답 트래픽 | AWS Security Group은 상태 저장 방식이므로 허용된 요청에 대한 응답 규칙은 별도로 설정하지 않음 |
+
+> CloudFront 요청은 AWS 관리형 Prefix List인 `com.amazonaws.global.cloudfront.origin-facing`을 이용하여 제한한다.
+
 <h3>6.5. Docker Compose 사용</h3>
 <h4>6.5.1 현재 상황</h4>
 
