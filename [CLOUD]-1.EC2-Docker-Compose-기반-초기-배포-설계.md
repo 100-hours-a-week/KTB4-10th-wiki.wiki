@@ -591,7 +591,6 @@ volumes:
 
 ### 7.2. 장점
 
-- Backend+DB, AI+ChromaDB를 각각 EC2 1대에 배치해 **초기 비용 최소화**
 - RDS·NAT Gateway·ALB 등 추가 구성요소를 배제하고 Public EC2 + S3 + CloudFront 중심으로 구성하여 **빠른 V1 배포**
 - Docker로 실행환경을 분리하고 DB Port를 publish하지 않아 **불필요한 외부 접근 경로 차단**
 - Security Group으로 Backend는 CloudFront, AI는 Backend 등 **필요한 접근만 허용**
