@@ -579,7 +579,9 @@ volumes:
 <!-- notionvc: de608fc4-dc10-4c3e-bf04-d4999971f0f9 -->
 
  # [ 7. v1 아키텍처 구조와 한계 ]
-![EC2 Docker Compose 초기 배포 설계](images/KGB_V1_3.png)
+<img src="images/KGB_V1_3.png"
+     alt="EC2 Docker Compose 초기 배포 설계"
+     width="500">
 
 ### 장점
 
