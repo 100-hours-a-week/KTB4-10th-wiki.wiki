@@ -378,7 +378,7 @@ DB(RDB) | 사용자 정보(회원정보, 취향정보)저장, 행사 정보(텍�
 <p>결론</p>
 <ul>
 <li>EC2 1(t3.medium) : Backend Server, DB(RDB)</li>
-<li>EC2 2(t3.medium) : AI Server, ChromaDB</li>
+<li>EC2 2(t3.medium) : AI Server</li>
 </ul>
 <h3>6.4. ec2이외의 인프라 설정</h3>
 <ul>
