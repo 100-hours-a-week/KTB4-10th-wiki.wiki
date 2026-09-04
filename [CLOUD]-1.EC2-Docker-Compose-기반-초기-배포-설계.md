@@ -585,7 +585,7 @@ volumes:
   <img
     src="https://raw.githubusercontent.com/wiki/100-hours-a-week/KTB4-10th-wiki/images/KGB_V1_3.png"
     alt="EC2 Docker Compose 초기 배포 설계"
-    width="700"
+    width="600"
   >
 </p>
 
