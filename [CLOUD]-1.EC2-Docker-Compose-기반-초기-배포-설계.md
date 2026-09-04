@@ -577,3 +577,23 @@ volumes:
 <p>DB Container가 재생성되어도 데이터가 함께 삭제되지 않도록 Docker Volume을 사용해 Container와 데이터의 생명주기를 분리</p>
 <p><a href="https://docs.docker.com/compose/intro/compose-application-model/">프론트 백엔드 웹앱 연결 예시</a></p>
 <!-- notionvc: de608fc4-dc10-4c3e-bf04-d4999971f0f9 -->
+
+ # [ 7. v1 아키텍처 구조와 한계 ]
+
+### 장점
+
+- Backend+DB, AI+ChromaDB를 각각 EC2 1대에 배치해 **초기 비용 최소화**
+- RDS·NAT Gateway·ALB 등 추가 구성요소를 배제하고 Public EC2 + S3 + CloudFront 중심으로 구성하여 **빠른 V1 배포**
+- Docker로 실행환경을 분리하고 DB Port를 publish하지 않아 **불필요한 외부 접근 경로 차단**
+- Security Group으로 Backend는 CloudFront, AI는 Backend 등 **필요한 접근만 허용**
+- 구성요소가 적고 구조가 단순하여 **배포 및 장애 원인 파악 범위가 작음**
+
+### 한계
+
+- EC2 장애 시 해당 인스턴스의 서비스가 **함께 중단되며 자동 Failover가 없음**
+- 같은 EC2의 Container들이 **CPU·Memory·EBS를 공유**하므로 자원 경합이 발생할 수 있음
+- DB·로그 등이 EBS 용량을 소진하면 **같은 EC2의 다른 서비스에도 영향을 줄 수 있음**
+- Docker Volume은 Container와 데이터의 생명주기만 분리하므로 **EBS 손실에 대한 Backup/복구를 보장하지 않음**
+- Public EC2를 사용하므로 Private 구조보다 **인터넷에 직접 노출될 가능성이 크며 SG 설정에 의존**
+- 단일 EC2 구조이며 RDS/ALB 등을 사용하지 않아 **장애 시 자동 전환이나 부하분산이 불가능함**
+- 트래픽/데이터 규모가 증가하면 **Instance Scale-up 또는 DB 분리 등의 구조 변경이 필요할 수 있음**
