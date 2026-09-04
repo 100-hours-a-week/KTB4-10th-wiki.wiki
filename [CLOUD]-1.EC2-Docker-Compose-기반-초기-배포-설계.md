@@ -579,6 +579,7 @@ volumes:
 <!-- notionvc: de608fc4-dc10-4c3e-bf04-d4999971f0f9 -->
 
  # [ 7. v1 아키텍처 구조와 한계 ]
+![alt](url)
 
 ### 장점
 
