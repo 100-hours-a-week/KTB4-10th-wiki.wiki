@@ -161,7 +161,7 @@ https://platum.kr/archives/145288
 -- | --
 CloudFront | 서비스의 진입점 및 프론트엔드 제공
 Backend Server | 로직 처리
-AI Server | chroma DB
+AI Server | LLM api 연결
 S3 | 행사 정보 저장(행사 관련 이미지), 프론트엔드
 DB(RDB) | 사용자 정보(회원정보, 취향정보)저장, 행사 정보(텍스트), 가이드북 내용
 
@@ -523,7 +523,7 @@ AI EC2
 
 <ul>
 <li>V1의 목표: 빠른 배포와 초기 인프라 비용 최소화</li>
-<li>Backend와 DB, AI API와 ChromaDB를 각각 하나의 EC2에서 함께 운영하여 EC2 수를 최소화
+<li>Backend와 DB 하나의 EC2에서 함께 운영하여 EC2 수를 최소화
 <ul>
 <li>DB를 내부 네트워크로만 접근하게 하여 외부에 비공개</li>
 </ul>
@@ -569,10 +569,10 @@ volumes:
 <p>V1에서는 비용과 구성 복잡도를 줄이기 위해 하나의 EC2에서 여러 애플리케이션을 함께 실행</p>
 
 <p>Docker Container는 Host EC2의 Kernel을 공유하므로 각각 별도의 Guest OS를 실행하는 VM보다 상대적으로 가볍게 여러 실행환경을 구성 가능</p>
-<p>또한 Linux의 <strong>Namespace</strong>를 통해 프로세스, 네트워크 등의 실행환경을 격리가능. 이를 이용해 DB와 ChromaDB는 Host에 Port를 공개하지 않고 Docker 내부 Network에서 필요한 Container끼리만 통신하도록 구성</p>
+<p>또한 Linux의 <strong>Namespace</strong>를 통해 프로세스, 네트워크 등의 실행환경을 격리가능. 이를 이용해 DB눈 Host에 Port를 공개하지 않고 Docker 내부 Network에서 필요한 Container끼리만 통신하도록 구성</p>
 <h4>6.5.4 결론</h4>
 <p>EC2를 서비스마다 추가하면 비용이 증가하므로 V1에서는 하나의 EC2에 여러 프로세스를 배치. 이때 각 애플리케이션의 실행환경을 분리하기 위해 Container를 사용</p>
-<p>한 EC2에 Backend+DB, 다른 EC2에 AI API+DB처럼 여러 Container를 함께 실행하므로 Port, Volume, 실행 관계 등을 하나의 설정으로 관리하기 위해 Compose를 사용</p>
+<p>한 EC2에 Backend+DB처럼 여러 Container를 함께 실행하므로 Port, Volume, 실행 관계 등을 하나의 설정으로 관리하기 위해 Compose를 사용</p>
 <p>DB는 Backend만 사용하므로 외부에서 접근할 이유가 없음 따라서 Host Port를 publish하지 않고 Docker 내부에서만 통신</p>
 <p>DB Container가 재생성되어도 데이터가 함께 삭제되지 않도록 Docker Volume을 사용해 Container와 데이터의 생명주기를 분리</p>
 <p><a href="https://docs.docker.com/compose/intro/compose-application-model/">프론트 백엔드 웹앱 연결 예시</a></p>
