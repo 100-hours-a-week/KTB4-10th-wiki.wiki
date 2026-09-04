@@ -581,7 +581,7 @@ volumes:
  # [ 7. v1 아키텍처 구조와 한계 ]
 ### 7.1. 아키텍처 구조
 
-  <p align="center">
+  <p>
   <img
     src="https://raw.githubusercontent.com/wiki/100-hours-a-week/KTB4-10th-wiki/images/KGB_V1_3.png"
     alt="EC2 Docker Compose 초기 배포 설계"
