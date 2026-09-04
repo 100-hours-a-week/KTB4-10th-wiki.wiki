@@ -579,11 +579,12 @@ volumes:
 <!-- notionvc: de608fc4-dc10-4c3e-bf04-d4999971f0f9 -->
 
  # [ 7. v1 아키텍처 구조와 한계 ]
+### 7.1. 아키텍처 구조
 <img src="images/KGB_V1_3.png"
      alt="EC2 Docker Compose 초기 배포 설계"
-     width="500">
+     width="600">
 
-### 장점
+### 7.2. 장점
 
 - Backend+DB, AI+ChromaDB를 각각 EC2 1대에 배치해 **초기 비용 최소화**
 - RDS·NAT Gateway·ALB 등 추가 구성요소를 배제하고 Public EC2 + S3 + CloudFront 중심으로 구성하여 **빠른 V1 배포**
@@ -591,7 +592,7 @@ volumes:
 - Security Group으로 Backend는 CloudFront, AI는 Backend 등 **필요한 접근만 허용**
 - 구성요소가 적고 구조가 단순하여 **배포 및 장애 원인 파악 범위가 작음**
 
-### 한계
+### 7.3. 한계
 
 - EC2 장애 시 해당 인스턴스의 서비스가 **함께 중단되며 자동 Failover가 없음**
 - 같은 EC2의 Container들이 **CPU·Memory·EBS를 공유**하므로 자원 경합이 발생할 수 있음
