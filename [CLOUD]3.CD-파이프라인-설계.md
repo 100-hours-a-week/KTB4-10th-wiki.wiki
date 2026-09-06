@@ -172,6 +172,6 @@ Docker Image Build
   <img
     src="https://raw.githubusercontent.com/wiki/100-hours-a-week/KTB4-10th-wiki/images/ci-cd.png"
     alt="전체 ci-cd 파이프라인"
-    width="700"
+    width="800"
   >
 </p>
