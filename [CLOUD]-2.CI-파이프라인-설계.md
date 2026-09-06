@@ -235,7 +235,7 @@ ai:921bf30-20260904
 - Commit SHA는 정확한 이미지와 소스코드의 추적을 위해, 생성일은 Artifact의 생성시점의 가독을 높이기 위한 정보로 추가
 - v1에서는 별도의 릴리즈 버전 관리 요구사항이 없으므로 Semantic Version버전 관리 절차를 추가하지 않음
 
-# [5. 예상 CI worflow ]
+# [5. 예상 CI workflow ]
 
 ```yaml
 name: CI
