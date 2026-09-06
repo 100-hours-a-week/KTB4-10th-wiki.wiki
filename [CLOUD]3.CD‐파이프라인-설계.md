@@ -165,3 +165,13 @@ Docker Image Build
 ⇒ 최소 권한을 가진 IAM을 GitHub Secrets에 저장하여 사용
 
 - Credential을 보관하는 보안 및 Rotation 부담이 존재하지만 V1에서는 구현 및 운영의 단순성을 우선하여 해당 문제 감수
+
+# [5.최종 CI-CD 파이프라인]
+
+<p>
+  <img
+    src="https://raw.githubusercontent.com/wiki/100-hours-a-week/KTB4-10th-wiki/images/ci-cdpng"
+    alt="전체 ci-cd 파이프라인"
+    width="700"
+  >
+</p>
