@@ -6,7 +6,7 @@
 - 클라우드 위키
     - [[CLOUD_1단계 | https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/%5BCLOUD%5D-1.EC2-Docker-Compose-기반-초기-배포-설계]]
     - [[CLOUD_2단계 | https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/%5BCLOUD%5D-2.CI-파이프라인-설계]]
-    - [[CLOUD_3단계 | https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/%5BCLOUD%5D3.CD%E2%80%90파이프라인-설계]]
+    - [[CLOUD_3단계 | https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/%5BCLOUD%5D3.CD-파이프라인-설계]]
 - [[AI 위키|https://github.com/100-hours-a-week/KTB4-10th-AI/wiki]]
 
 <details>
