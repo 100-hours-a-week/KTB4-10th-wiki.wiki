@@ -30,9 +30,9 @@
 
 #### 2.1. 현재 상황
 
-- V1에서는 빠른 개발 및 배포를 우선한다.
-- 초기 인프라 비용을 최소화해야 한다.
-- Cloud/Infrastructure 담당 인원은 2명이다.
+- V1에서는 빠른 개발 및 배포를 우선시
+- 초기 인프라 비용을 최소화
+- Cloud/Infrastructure 담당 인원은 2명
 
 현재 인프라 구성
 
@@ -41,9 +41,9 @@
 - AI API: EC2에서 직접 실행
 - 외부 LLM API: AI EC2에서 호출
 
-현재 V1의 CI Pipeline은 Build, Lint, Docker 설정 검증 및 Docker Image Build 수준으로 구성하며, GPU 등 특수한 CI 실행 환경을 필요로 하지 않는다.
+현재 V1의 CI Pipeline은 Build, Lint, Docker 설정 검증 및 Docker Image Build 수준으로 구성하며, GPU 등 특수한 CI 실행 환경을 필요로 하지 않음
 
-따라서 CI 도구 선정 시 다음 항목을 우선적으로 고려한다.
+따라서 CI 도구 선정 시 다음 항목을 우선적으로 고려
 
 1. **추가 인프라 비용**
 2. **CI 서버 운영 및 관리 부담**
