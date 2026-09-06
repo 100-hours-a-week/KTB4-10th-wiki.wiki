@@ -52,7 +52,7 @@
 
 #### 2.2. CI 도구 비교
 
-- Git actions / Jenkins
+- Github actions / Jenkins
   - v1의 경우 빠른 개발을 위하여 추가적인 ci도구에 대한 조사 없이 대표적인 2가지 ci도구만 비교를 진행
 - 대표적인 두 가지 도구를 선택함에 있어 최우선으로 고려할 점 : “비용”
 
@@ -63,7 +63,7 @@
   - GPU, 고성능이 필요하지 않음 (LLM api 사용 및 0.25수준의 낮은 RPS)
 - 비용 비교에 있어 가장 큰 차이점은 도구용 서버의 필요 유무
   - Jenkins의 경우 Jenkins를 실행 할 서버가 필요
-  - Git actions는 Git저장소를 기반으로 작동
+  - Github actions는 Git저장소를 기반으로 작동
 
 **Jenkins**
 
@@ -85,7 +85,7 @@
   - 현재 Backend EC2는 `t3.medium`을 사용하며 Backend와 MySQL Container가 함께 실행 중
   - 여기에 Jenkins와 Docker Build 작업까지 추가하면 CPU, Memory, Disk I/O, Storage를 공유하게 되므로 운영 서비스의 자원에 영향을 줄 가능성이 존재
 
-**Git Actions**
+**Github Actions**
 
 - 현재 Source Repository를 GitHub에서 관리하고 있으며 팀원들이 GitHub Actions 사용 경험을 가지고 있음
 - GitHub-hosted Runner를 사용할 경우 별도의 CI Server를 직접 구축하고 관리할 필요가 없으며 CI Build 작업을 운영 EC2와 분리할 수 있음
@@ -112,7 +112,7 @@
 
 ##### 2.2.2. 결론
 
-- Git Actions / Github-hosted-Runner 사용
+- Github Actions / Github-hosted-Runner 사용
   - 팀의 요구 사항 충족
   - 작업자에게 익숙한 관리 도구
   - 비용 발생 없음
@@ -130,7 +130,7 @@
 
 ##### 3.1.2. 빌드 구성에서 캐시 정책
 
-- 깃 공유 저장소는 프라이빗과 다르게 git actions 사용시간에 제한이 없음
+- 깃 공유 저장소는 프라이빗과 다르게 Github actions 사용시간에 제한이 없음
   - 시간 제한이 없는 상태에서 빠른 배포를 위해 CI시간을 줄이는데 추가적인 작업을 진행해야할 필요를 못느낌
 - v1은 기능이 간소
   - 프론트의 경우 정적 파일
@@ -171,7 +171,7 @@
 ##### 4.1.2. EC2로의 직접 전달(SCP)를 선택하지 않은이유
 
 - EC2의 SSH 22번 포트는 운영자의 공인 IP만 허용
-  - github-hosted-runner는 고정 IP가 아님
+  - Github-hosted-runner는 고정 IP가 아님
   - SCP사용을 위해서는 인바운드 열어주거나 별도의 네트워크가 필요(보안문제 / 추가 비용 발생)
   - 별도의 파일 관리가 필요
 
