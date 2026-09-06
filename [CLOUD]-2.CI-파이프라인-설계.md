@@ -1,16 +1,15 @@
-### 1. CI 필요성
-
+# [ 1. CI 필요성 ]
 #### 1.1. 현 상황
 
 
 - V1 개발 중인 상황
   - 567의 DAU, 최대 약 0.3RPS의 낮은 예상 사용자 및 사용량
-  - 작은 비용과 운영 복잡도로 빠르게 서비스를 출시하는 것이 v1의 목표
-  - V1에서는 빠른 개발 및 배포를 우선시
-  - 별도의 자동화 테스트 코드 구성 없음
+  - 팀 내 인프라 담당 인원 2인, 제한된 비용
+    - 작은 비용과 운영 복잡도로 빠르게 서비스를 출시하는 것이 v1의 목표
+    - v1에서는 빠른 개발 및 배포를 우선시
+- 별도의 자동화 테스트 코드 구성 없음
 - Backend EC2에서는 BE와 DB를 각각 도커 컨테이너로 실행
-- 백엔드 개발 2명, 인프라 관리 2명
-- 개발이 진행되며 코드 변경 빈도 증가, 지속적인 merge 발생
+- 백엔드 개발 2명,개발이 진행되며 코드 변경 빈도 증가, 지속적인 merge 발생
 
 #### 1.2. 도입 목적
 
@@ -27,7 +26,7 @@
 
 ---
 
-### 2. CI 도구 선택
+# [ 2. CI 도구 선택 ]
 
 #### 2.1. 현재 상황
 
@@ -54,6 +53,7 @@
 #### 2.2. CI 도구 비교
 
 - Git actions / Jenkins
+  - v1의 경우 빠른 개발을 위하여 추가적인 ci도구에 대한 조사 없이 대표적인 2가지 ci도구만 비교를 진행
 - 대표적인 두 가지 도구를 선택함에 있어 최우선으로 고려할 점 : “비용”
 
 ##### 2.2.1. 비용비교
@@ -119,7 +119,7 @@
 
 ---
 
-### 3. CI 구성
+# [ 3. CI 구성 ]
 
 #### 3.1. 고려사항
 
@@ -161,7 +161,7 @@
 
 ---
 
-### 4. 도커 레지스트리 및 이미지 관리
+# [ 4. 도커 레지스트리 및 이미지 관리 ]
 
 #### 4.1. Registry 도입 목적
 
@@ -234,3 +234,130 @@ ai:921bf30-20260904
 
 - Commit SHA는 정확한 이미지와 소스코드의 추적을 위해, 생성일은 Artifact의 생성시점의 가독을 높이기 위한 정보로 추가
 - v1에서는 별도의 릴리즈 버전 관리 요구사항이 없으므로 Semantic Version버전 관리 절차를 추가하지 않음
+
+# [5. 예상 CI worflow ]
+
+```yaml
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - dev
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  # -----------------------------------------
+  # Frontend CI
+  # -----------------------------------------
+  frontend-ci:
+    name: Frontend CI
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+  # -----------------------------------------
+  # Backend CI
+  # -----------------------------------------
+  backend-ci:
+    name: Backend CI
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Grant execute permission
+        run: chmod +x gradlew
+
+      - name: Build
+        run: ./gradlew build -x test
+
+      - name: Lint
+        run: ./gradlew check -x test
+
+  # -----------------------------------------
+  # AI CI
+  # -----------------------------------------
+  ai-ci:
+    name: AI CI
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ai
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint
+        run: |
+          pip install ruff
+          ruff check .
+
+  # -----------------------------------------
+  # dev -> main PR에서만 Docker Build 검증
+  # -----------------------------------------
+  docker-build-validation:
+    name: Docker Image Build Validation
+    if: github.base_ref == 'main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Backend Image
+        run: |
+          docker build \
+            -t backend:ci-validation \
+            ./backend
+
+      - name: Build AI Image
+        run: |
+          docker build \
+            -t ai:ci-validation \
+            ./ai
+```
