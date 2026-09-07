@@ -2,9 +2,7 @@
 
 <details>
 <summary>
-
-## 🤖 AI </h2>
-
+<h2> 🤖 AI </h2>
 </summary>
 
 * [[모델 API 설계| ]]
@@ -15,8 +13,7 @@
 
 <details>
 <summary>
-
-## ☁️ Cloud</h2>
+<h2> ☁️ Cloud</h2>
 </summary>
 
 * [[CLOUD 1단계 | https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/%5BCLOUD%5D-1.EC2-Docker-Compose-기반-초기-배포-설계]]
@@ -26,8 +23,7 @@
 
 <details>
 <summary>
-
-## 💻 Fullstack
+<h2> 💻 Fullstack </h2>
 </summary>
 
 * [[프론트엔드 위키 | https://github.com/100-hours-a-week/KTB4-10th-FE/wiki]]
@@ -35,12 +31,10 @@
 </details>
 <br>
 
-## 📋 Project Management
+<h2> 📋 Project Management </h2>
 <details>
 <summary>
-
-### 📄 Agile
-
+<h3> 📄 Agile </h3>
 </summary>
 
 * [[비전|Vision]]
