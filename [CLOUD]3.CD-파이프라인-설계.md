@@ -42,12 +42,24 @@
 
 #### 2.1. 프론트엔드
 
+Frontend는 CloudFront에 이전 버전의 Cache가 남아 있는 경우 Service URL에서 `2xx` 응답이 반환되더라도 실제 배포 대상 버전이 제공되고 있다고 보장할 수 없음
+
+따라서 Frontend Build 시 현재 Git Commit SHA를 포함한 `version.json`을 생성하여 정적 파일과 함께 S3에 배포하고, GitHub Actions에서 CloudFront의 `/version.json`을 요청하여 실제 배포 버전을 검증
+
 ```
 Frontend Build
+- version.json 생성 (Git Commit SHA)
 - S3 업로드
 - CloudFront 캐시 무효화
+- CloudFront /version.json 요청
+- 배포 Commit SHA 일치 확인
 - 서비스 응답 확인
 ```
+
+- V1에서는 이전 버전의 정적 Asset에 대해 별도의 시간 기반 보존 정책을 두지 않음.
+    - 배포 전환 과정에서 기존 페이지를 사용 중인 사용자에게 정적 Asset 불일치가 발생할 가능성을 수용함.
+    - 사용자가 페이지를 새로고침하여 최신 `index.html`과 정적 Asset을 다시 받아 정상화 가능
+    - 운영 과정에서 정적 Asset `404` 또는 흰 화면 문제가 반복적으로 관측되는 경우 이전 버전의 정적 Asset을 일정 기간 유지하는 정책 도입
 
 #### 2.2. 백엔드
 
@@ -125,11 +137,14 @@ Docker Image Build
 #### 3.3. 롤백 과정
 
 - 프론트엔드
-  - 이전 정상 Commit 확인
-  - 해당 Commit 기준 Frontend 재빌드
-  - S3 재배포
-  - CloudFront Cache Invalidation
-  - 실제 Service URL 응답 확인
+    - 이전 정상 배포 버전 확인
+    - 이전 정상 Commit 기준 재빌드
+    - version.json 생성
+    - S3 재배포
+    - CloudFront Cache 무효화 및 확인
+    - /version.json Commit SHA 재검증
+    - 복구 확인
+
 - 백엔드 / AI
   - 직전 정상 Image Tag 확인
   - EC2에 이전 정상 Image가 존재하면 해당 Image 사용
