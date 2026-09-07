@@ -1,13 +1,16 @@
 ## 🏠 [[홈|Home]]
 
-
 <details>
 <summary>
 
-## 🤖 AI 
+## 🤖 AI </h2>
+
 </summary>
 
-* [[AI 위키|https://github.com/100-hours-a-week/KTB4-10th-AI/wiki]]
+* [[모델 API 설계| ]]
+* [[모델 추론 성능 최적화| ]]
+* [[서비스 아키텍처 모듈화 | ]]
+
 </details>
 
 <details>
@@ -32,10 +35,13 @@
 </details>
 <br>
 
-### 📋 Project Management
-
+## 📋 Project Management
 <details>
-<summary>애자일 문서 보기</summary>
+<summary>
+
+### 📄 Agile
+
+</summary>
 
 * [[비전|Vision]]
 * [[로드맵|Roadmap]]
