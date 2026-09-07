@@ -19,7 +19,7 @@ Korean-culture Guide Book
 <br>
 
 ## 프로젝트 소개
-- **이름**: Kul-in-one
+- **이름**: KGB(Korean-culture Guide Book)
 - **목표**: 국내외 여행객을 위한 국내 여행 추천 서비스
 
 
