@@ -20,7 +20,7 @@
 
 * [[CLOUD 1단계 | https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/%5BCLOUD%5D-1.EC2-Docker-Compose-기반-초기-배포-설계]]
 * [[CLOUD 2단계 | https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/%5BCLOUD%5D-2.CI-파이프라인-설계]]
-* [[CLOUD 3단계 | https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/%5BCLOUD%5D3.CD-파이프라인-설계]]
+* [[CLOUD 3단계 | https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/%5BCLOUD%5D-3.CD-파이프라인-설계]]
 * [[CLOUD 4단계 | https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/%5BCLOUD%5D-4.컨테이너-기반-서비스-확장-및-운영-자동화-설계]]
 </details>
 
