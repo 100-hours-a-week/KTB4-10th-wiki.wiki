@@ -315,7 +315,7 @@ External LLM API
 Backend와 DB를 하나의 EC2에서 Docker Compose로 운영하고 AI Server는 단일 EC2로 운영
 
 
-3.2. V2 서비스 성장 가설
+#### 3.2. V2 서비스 성장 가설
 
 V2에서는 서비스가 다음과 같이 성장
 
