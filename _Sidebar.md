@@ -18,23 +18,17 @@
 
 <details>
 <summary>
-<h2> ☁️ Cloud 설계</h2>
+<h2> ☁️ Cloud </h2>
 </summary>
 
-* [[CLOUD 1단계 | https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/%5BCLOUD%5D-1.EC2-Docker-Compose-기반-초기-배포-설계]]
-* [[CLOUD 2단계 | https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/%5BCLOUD%5D-2.CI-파이프라인-설계]]
-* [[CLOUD 3단계 | https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/%5BCLOUD%5D-3.CD-파이프라인-설계]]
-* [[CLOUD 4단계 | https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/%5BCLOUD%5D-4.컨테이너-기반-서비스-확장-및-운영-자동화-설계]]
+* [[CLOUD 개발 레포지토리 | https://github.com/100-hours-a-week/KTB4-10th-CLOUD/wiki ]]
+* [[CLOUD 설계_1| https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/%5BCLOUD%5D-1.EC2-Docker-Compose-기반-초기-배포-설계]]
+* [[CLOUD 설계_2 | https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/%5BCLOUD%5D-2.CI-파이프라인-설계]]
+* [[CLOUD 설계_3 | https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/%5BCLOUD%5D-3.CD-파이프라인-설계]]
+* [[CLOUD 설계_4 | https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/%5BCLOUD%5D-4.컨테이너-기반-서비스-확장-및-운영-자동화-설계]]
 </details>
 
-<details>
-<summary>
-<h2> ☁️ Cloud 개발</h2>
-</summary>
 
-* [[CLOUD 1단계 | https://github.com/100-hours-a-week/KTB4-10th-wiki/wiki/%5BCLOUD%5D-1.EC2-Docker-Compose-기반-초기-배포-설계]]
-
-</details>
 
 <details>
 <summary>
