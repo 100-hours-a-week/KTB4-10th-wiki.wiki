@@ -180,3 +180,175 @@ AI Worker
 | 축소 시 보호 대상 | 처리 중인 요청 및 연결                 | 처리 중인 생성 작업                 |
 
 → Workload별 자원 요구사항과 Scaling 정책을 분리하여 적용
+
+# [ 2. Kubernetes 도구 선택 ]
+
+# Kubernetes 도구 검토
+
+**비교 대상:** kubeadm / Amazon EKS / Google Kubernetes Engine(GKE)
+
+## 1. 도구 선정 기준
+
+1. Control Plane 구축 및 운영 부담
+2. 기존 AWS 인프라와의 통합 및 마이그레이션
+3. 장애 발생 시 책임 범위와 복구 방식
+4. Worker Node 및 네트워크 운영 책임
+5. 지속적인 비용과 운영 인력
+6. 배포 및 운영 자동화 구성 가능성
+
+## 2. Kubernetes 구성 요소와 운영 책임
+
+### 2.1 Control Plane과 Worker Node
+
+Kubernetes는 **Control Plane**과 **Worker Node**로 구분된다.
+
+| 구성 요소 | 역할 |
+| --- | --- |
+| kube-apiserver | Kubernetes API 요청 처리 |
+| etcd | 클러스터 상태 정보 저장 |
+| kube-scheduler | 새 Pod를 배치할 Node 결정 |
+| kube-controller-manager | 실제 상태를 원하는 상태에 맞추도록 조정 |
+| kubelet | 각 Node에서 Pod 실행 상태 관리 |
+| containerd 등 Container Runtime | 실제 컨테이너 실행 |
+
+- **Control Plane:** 클러스터 전체의 상태 관리
+- **Worker Node:** 애플리케이션 Pod 실행
+
+Control Plane에 장애가 발생해도 기존 Pod가 즉시 종료되는 것은 아니다. 다만 새로운 Pod 생성이나 클러스터 차원의 상태 조정은 영향을 받을 수 있다.
+
+### 2.2 Control Plane 관리
+
+Control Plane 운영에는 다음 작업이 포함된다.
+
+- API Server, Scheduler, Controller Manager의 가용성 유지
+- etcd 고가용성, 데이터 보존 및 장애 복구
+- Control Plane 서버와 인증서 관리
+- Kubernetes 버전 업그레이드
+- 보안 패치 및 구성 요소 유지보수
+- 장애 탐지, 원인 분석 및 복구
+
+**도구별 책임**
+
+- **kubeadm:** Control Plane 직접 관리
+- **EKS:** AWS가 Control Plane 관리
+- **GKE:** Google Cloud가 Control Plane 관리
+
+### 2.3 Pod 네트워크
+
+- **kubeadm:** CNI를 별도로 설치하고 구성해야 함
+- **EKS Standard:** AWS VPC CNI 활용
+- **GKE Standard:** GKE가 제공하는 기본 Pod 네트워킹 활용
+
+## 3. 도구별 비교
+
+### 3.1 kubeadm
+
+kubeadm은 Kubernetes 클러스터를 초기화하고 구성하는 도구로, Kubernetes 클러스터를 직접 구축하고 운영하는 방식이다.
+
+**장점**
+
+- Control Plane 및 클러스터 구성에 대한 높은 제어권
+- 클라우드 사업자에 대한 종속성을 상대적으로 줄일 수 있음
+- 온프레미스와 클라우드 VM 등 다양한 인프라에서 구축 가능
+
+**운영 책임**
+
+- Control Plane 고가용성 구성
+- etcd 백업·복원 및 장애 대응
+- Control Plane 업그레이드와 인증서 관리
+- CNI 및 필수 구성 요소 설치·운영
+- Worker Node OS·런타임·네트워크 관리
+- 클러스터 장애 진단과 복구 절차 수립
+
+**검토 결과**
+
+인프라 담당자가 2명이고, 플랫폼 운영 외에도 CI/CD, 모니터링, 장애 대응을 담당한다는 가정에서는 Control Plane까지 직접 운영하는 부담이 크다.
+
+### 3.2 Amazon EKS — AWS 관리형 Kubernetes
+
+AWS가 Kubernetes Control Plane을 관리하는 서비스이다.
+
+**장점**
+
+- API Server, etcd 등 Control Plane 기반 운영을 AWS에 위임
+- 기존 AWS VPC, IAM, ECR, ALB 등과 통합 가능
+- 기존 RDS, SQS, S3 등을 유지하면서 Kubernetes로 이전 가능
+- Kubernetes 표준 API와 Helm·GitOps 활용 가능
+
+**운영 책임 (EKS Standard 기준)**
+
+- Worker Node 용량 및 수명 주기 관리
+- VPC CNI Add-on 등 클러스터 구성 요소의 설정·버전 관리
+- 애플리케이션 배포 및 장애 대응
+- IAM·RBAC·네트워크 보안 구성
+- 로그, 메트릭, 알림 및 운영 절차 수립
+- Kubernetes 업그레이드 계획과 애플리케이션 호환성 검증
+
+**검토 결과**
+
+기존 AWS 서비스를 유지하면서 Kubernetes 실행 환경을 도입할 수 있으므로, 클라우드 간 데이터 및 서비스 이전 범위를 줄일 수 있다.
+
+반면 EKS 클러스터 비용과 Worker Node, 네트워크, 로깅 등의 비용이 발생한다.
+
+### 3.3 Google GKE — Google Cloud 관리형 Kubernetes
+
+Google Cloud가 Kubernetes Control Plane을 관리하는 서비스이다.
+
+**장점**
+
+- 관리형 Control Plane 제공
+- Kubernetes 표준 API와 Helm·GitOps 활용 가능
+- GKE 기본 네트워킹 및 Google Cloud 서비스와 통합 가능
+
+**현재 환경의 제약**
+
+현재 인프라는 AWS를 사용하고 있으므로 GKE 도입 시 다음 두 가지 방식을 검토해야 한다.
+
+**① GKE와 기존 AWS 서비스를 함께 사용**
+
+- GKE 애플리케이션에서 AWS RDS, SQS, S3 등에 접근
+- 클라우드 간 네트워크 및 인증 구성 필요
+- 클라우드 간 통신 지연과 데이터 전송 비용 검토 필요
+- 장애 대응 시 두 클라우드의 상태를 함께 확인해야 함
+
+**② 주요 인프라를 Google Cloud로 이전**
+
+- RDS MySQL 이전 및 데이터 정합성 검증
+- S3·ECR 등 저장소 및 이미지 배포 경로 변경
+- IAM, 네트워크, Terraform 구성 변경
+- 서비스 전환과 롤백 절차 수립
+
+**검토 결과**
+
+GKE 도입 시 기존 AWS 인프라와의 추가 통합 작업 또는 주요 서비스의 마이그레이션 작업이 발생한다.
+
+## 4. 비교 결과 및 잠정 선정
+
+### 4.1 핵심 비교
+
+| 비교 항목 | kubeadm | EKS Standard | GKE Standard |
+| --- | --- | --- | --- |
+| Control Plane 운영 | 자체 운영 | AWS 관리 | Google 관리 |
+| Pod 자동 복구 | 지원 | 지원 | 지원 |
+| kubectl 사용 | 지원 | 지원 | 지원 |
+| Helm·GitOps | 지원 | 지원 | 지원 |
+| 기본 Pod 네트워킹 | 별도 CNI 구성 필요 | AWS VPC CNI 활용 | GKE 기본 네트워킹 활용 |
+| Worker Node 운영 | 자체 운영 | 사용자 책임 | 사용자 책임 |
+| 기존 AWS 인프라 연계 | 직접 구성 | AWS 내 통합 | 클라우드 간 통합 또는 이전 |
+| 주요 부담 | Control Plane까지 직접 운영 | 관리형 서비스 비용 및 남은 운영 업무 | AWS와의 통합 또는 마이그레이션 |
+
+### 4.2 결론
+
+**현재 전제를 기준으로 Amazon EKS를 잠정 선정**
+
+**선정 근거**
+
+1. Control Plane 운영 책임 감소: API Server, etcd 등 핵심 구성 요소의 기반 운영을 AWS에 위임할 수 있다.
+2. 기존 AWS 인프라 유지: RDS, SQS, S3, VPC 등 기존 인프라를 유지하면서 Kubernetes를 도입할 수 있다.
+3. 추가 마이그레이션 범위 최소화: GKE 도입 시 필요한 클라우드 간 통합 또는 주요 인프라 이전 작업을 피할 수 있다.
+
+**추가 검토 사항**
+
+- EKS Standard와 EKS Auto Mode 중 운영 방식 선정
+- 실제 트래픽과 리소스 요구량에 따른 비용 산정
+- Worker Node 운영, 장애 복구 및 모니터링 방안 검증
