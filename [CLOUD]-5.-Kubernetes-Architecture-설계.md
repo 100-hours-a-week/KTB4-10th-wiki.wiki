@@ -344,3 +344,20 @@ Production EKS
 Staging에도 동일한 Namespace 구성을 적용
 
 #### 6.2. Namespace 설계안 - 2
+```
+Production EKS
+│
+├── auth
+│   └── 사용자·인증 서비스
+│
+├── guidebook
+│   └── 가이드북 서비스
+│       ├── 지도·장소 처리
+│       └── 알림 발송 기능
+│
+├── ai
+│   └── AI 서비스
+│
+└── platform
+└── 플랫폼 운영 워크로드
+```
