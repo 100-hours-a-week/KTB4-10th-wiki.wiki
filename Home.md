@@ -2,7 +2,7 @@
 Korean-culture Guide Book
 
 ### 프로젝트 기간: 2026.08.24 ~ 2026.11.16 <br>
-### [서비스 바로가기](your-link)
+### [서비스 바로가기](kguidebook.site)
 
 <br>
 
@@ -20,7 +20,7 @@ Korean-culture Guide Book
 
 ## 프로젝트 소개
 - **이름**: KGB(Korean-culture Guide Book)
-- **목표**: 국내외 여행객을 위한 국내 여행 추천 서비스
+- **목표**: 여행객을 위한 맞춤 여행 가이드북 생성 서비스
 
 
 <br>
