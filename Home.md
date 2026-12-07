@@ -37,8 +37,8 @@ Korean-culture Guide Book
 
 | 이름 | 역할 | 주요 업무 |
 |------------------|------|------------|
-| sian.yang | 팀장, AI | - |
-| orbit.kim | AI | - |
+| sian.yang | 팀장, AI | AI 파이프라인 설계 및 구현 & 평가 |
+| orbit.kim | AI | 자체 모델 엔진 학습 & 평가 |
 | justin.kim | 풀스택 | - |
 | jun.kim | 풀스택 | - |
 | ayden.jang | 클라우드 | - |
