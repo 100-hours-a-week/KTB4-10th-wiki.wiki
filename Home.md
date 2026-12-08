@@ -39,7 +39,7 @@ Korean-culture Guide Book
 |:---:|:---:|----|
 | sian.yang | 팀장, AI | AI 파이프라인 설계 및 구현 & 평가 |
 | orbit.kim | AI | 자체 모델 엔진 학습 & 평가 |
-| justin.kim | 풀스택 | - |
+| justin.kim | 풀스택 | 지도 조회 API · TourAPI 동기화 파이프라인 설계 · 가이드북 생성 비동기 처리 |
 | jun.kim | 풀스택 | - |
 | ayden.jang | 클라우드 | - |
 | mia.kang | 클라우드 | - |
