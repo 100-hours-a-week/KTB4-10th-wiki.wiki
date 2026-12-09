@@ -3,6 +3,7 @@ Korean-culture Guide Book
 
 ### 프로젝트 기간: 2026.08.24 ~ 2026.11.16 <br>
 ### [서비스](https://kguidebook.site/)
+### [서비스 소개 페이지](https://kguidebook.site/about)
 
 <br>
 
@@ -40,7 +41,7 @@ Korean-culture Guide Book
 | sian.yang | 팀장, AI | AI 파이프라인 설계 및 구현 & 평가 |
 | orbit.kim | AI | 자체 모델 엔진 학습 & 평가 |
 | justin.kim | 풀스택 | 지도 조회 API · TourAPI 동기화 파이프라인 설계 · 가이드북 생성 비동기 처리 |
-| jun.kim | 풀스택 | - |
+| jun.kim | 풀스택 | 카카오톡 로그인 · 회원 인증, 인가 · 지도 내 검색 · 마이페이지 · SSE, Web Push 알림 |
 | ayden.jang | 클라우드 | - |
 | mia.kang | 클라우드 | - |
 
@@ -50,8 +51,8 @@ Korean-culture Guide Book
 
 | 분류 | 기술 |
 |------|------|
-| Frontend | Ex) React, TypeScript |
-| Backend | Ex) Spring Boot |
+| Backend | Java 21, Spring Boot, Node.js 24, MySQL 8.4 |
+| Frontend | React 19, Vite 8, TypeScript |
 | DevOps | Ex) GitHub Actions, Docker, Nginx, AWS, Kubernetes |
 
 <br>
