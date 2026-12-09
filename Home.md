@@ -2,7 +2,7 @@
 Korean-culture Guide Book
 
 ### 프로젝트 기간: 2026.08.24 ~ 2026.11.16 <br>
-### [서비스](https://kguidebook.site/)
+### [서비스 사용해보기](https://kguidebook.site/)
 ### [서비스 소개 페이지](https://kguidebook.site/about)
 
 <br>
