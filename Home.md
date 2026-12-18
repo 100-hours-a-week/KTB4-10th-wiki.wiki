@@ -74,7 +74,12 @@ Korean-culture Guide Book
 <br>
 
 ## 아키텍처 구조
-> (이미지 혹은 도식 첨부)
+- V1 (Docker Compose)
+<img width="700" height="500" alt="KGB_V1_3 " src="https://github.com/user-attachments/assets/02640284-45ce-48a9-9b2a-6d6c62860a97" />
+
+- V3 (EKS)
+<img width="700" height="600" alt="v3_infra" src="https://github.com/user-attachments/assets/4554d153-2cfb-4adc-b255-cadc35e1f2d2" />
+
 
 <br>
 
