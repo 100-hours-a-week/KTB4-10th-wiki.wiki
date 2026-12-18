@@ -42,7 +42,7 @@ Korean-culture Guide Book
 | orbit.kim | AI | 자체 모델 엔진 학습 & 평가 |
 | justin.kim | 풀스택 | 지도 조회 API · TourAPI 동기화 파이프라인 설계 · 가이드북 생성 비동기 처리 |
 | jun.kim | 풀스택 | 카카오톡 로그인 · 회원 인증, 인가 · 지도 내 검색 · 마이페이지 · SSE, Web Push 알림 |
-| ayden.jang | 클라우드 | - |
+| ayden.jang | 클라우드 | AWS 인프라 구축, 백엔드 CI/CD, DB 마이그레이션, Gitops, 모니터링 구축 |
 | mia.kang | 클라우드 | - |
 
 <br>
@@ -53,7 +53,7 @@ Korean-culture Guide Book
 |------|------|
 | Backend | Java 21, Spring Boot, Node.js 24, MySQL 8.4 |
 | Frontend | React 19, Vite 8, TypeScript |
-| DevOps | Ex) GitHub Actions, Docker, Nginx, AWS, Kubernetes |
+| DevOps | GitHub Actions, Docker, Nginx, AWS, Kubernetes, Prometheus & Grafana |
 
 <br>
 
